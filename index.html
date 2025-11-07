@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Will You Date Me?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ==== Reset & basic layout ==== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f5b6b6;
+            padding: 1rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* ==== Initial question screen ==== */
+        .question-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, transform 1.5s ease;
+        }
+
+        .question-screen.zoom-in {
+            transform: scale(3);
+            opacity: 0;
+        }
+
+        /* ==== Image ==== */
+        .photo {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 1/1;
+            background: url('images/abb6t5.gif') center/cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ==== Text ==== */
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        /* ==== Buttons container ==== */
+        .buttons {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            height: 3rem;
+        }
+
+        button {
+            font-size: 1rem;
+            padding: .6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform .2s;
+        }
+
+        .yes {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .no {
+            background: #e53935;
+            color: #fff;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* ==== Dating Profile (hidden initially) ==== */
+        .profile-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 1s;
+            opacity: 0;
+        }
+
+        .profile-screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            background: url('images/abb6t5.gif') center/cover;
+            border-radius: 50%;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            margin: 0 auto 1rem;
+        }
+
+        .profile-header h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-header p {
+            color: #777;
+            font-size: 1.1rem;
+        }
+
+        .profile-content {
+            max-width: 600px;
+            width: 100%;
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-section h3 {
+            font-size: 1.3rem;
+            color: #4caf50;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 0.3rem;
+        }
+
+        .profile-section p,
+        .profile-section ul {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .profile-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .profile-section li {
+            padding: 0.3rem 0;
+        }
+
+        .profile-section li::before {
+            content: "💚 ";
+            margin-right: 0.5rem;
+        }
+
+        /* ==== Small‑screen tweaks ==== */
+        @media (max-width:480px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            button {
+                padding: .5rem 1rem;
+            }
+
+            .profile-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .profile-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Question Screen -->
+    <div class="question-screen" id="questionScreen">
+        <div class="photo" aria-label="Profile picture"></div>
+        <h1>Are you willing to date me?</h1>
+        <div class="buttons">
+            <button class="yes" id="yesBtn">Yes</button>
+            <button class="no" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Dating Profile Screen (hidden initially) -->
+    <div class="profile-screen" id="profileScreen">
+        <div class="profile-header">
+            <div class="profile-photo"></div>
+            <h2>Veronica Balberde</h2>
+            <p>54 • Criminology Student• Indian</p>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <h3>About Me</h3>
+                <p>
+                    Hey there! I'm a creative soul who loves building things with others by day
+                    and exploring hidden coffee shops by night. I believe in kindness, good
+                    vibes, and making people laugh. Looking for someone to share adventures
+                    and spontaneous dance parties in the kitchen!
+                </p>
+            </div>
+
+            <div class="profile-section">
+                <h3>Interests</h3>
+                <ul>
+                    <li>Hiking and outdoor adventures</li>
+                    <li>Cooking experimental recipes</li>
+                    <li>Live music and concerts</li>
+                    <li>Board game nights</li>
+                    <li>Photography and travel</li>
+                </ul>
+            </div>
+
+            <div class="profile-section">
+                <h3>Perfect Date</h3>
+                <p>
+                    A walk through the park at sunset, grabbing street food, followed by
+                    stargazing on a rooftop. Bonus points if we end up laughing so hard we cry!
+                </p>
+            </div>
+
+            <div class="profile-section">
+                <h3>Looking For</h3>
+                <p>
+                    Someone genuine, adventurous, and who doesn't take life too seriously.
+                    Must love dogs (I have a golden retriever named Buddy) and be ready for
+                    spontaneous road trips!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('questionScreen');
+        const profileScreen = document.getElementById('profileScreen');
+        const container = document.querySelector('.buttons');
+
+        // When the user finally clicks "Yes"
+        yesBtn.addEventListener('click', () => {
+            // Zoom in animation
+            questionScreen.classList.add('zoom-in');
+
+            // Show profile after animation
+            setTimeout(() => {
+                questionScreen.style.display = 'none';
+                profileScreen.classList.add('active');
+            }, 1500);
+        });
+
+        // Helper – pick a random position inside the container
+        function randomPos() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            return { x, y };
+        }
+
+        // Move the "No" button when hovered (or touched on mobile)
+        function moveNoBtn() {
+            const { x, y } = randomPos();
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoBtn);
+        noBtn.addEventListener('touchstart', e => {
+            e.preventDefault();
+            moveNoBtn();
+        });
+        noBtn.addEventListener('click', e => e.preventDefault());
+    </script>
+
+</body>
+
+</html>
